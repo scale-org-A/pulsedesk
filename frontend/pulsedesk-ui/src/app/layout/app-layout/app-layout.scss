@@ -1,0 +1,150 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+
+  background: var(--layout-background);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 74px;
+  height: 100vh;
+
+  flex-shrink: 0;
+
+  padding: 1rem 0;
+
+  background: var(--sidebar-background);
+
+  border-right: 1px solid var(--sidebar-border);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  margin-bottom: 2rem;
+
+  flex-shrink: 0;
+
+  img {
+    width: 50px;
+    height: 50px;
+
+    max-width: 50px;
+    max-height: 50px;
+
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 0.7rem;
+
+  width: 100%;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: var(--nav-text);
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  .pi {
+    display: block;
+
+    font-size: 0.95rem;
+
+    color: inherit;
+
+    opacity: 1;
+  }
+
+  &:hover {
+    background: var(--nav-hover-background);
+    color: var(--nav-hover-text);
+  }
+}
+
+.nav-item.active {
+  background: var(--nav-active-background);
+
+  color: var(--nav-active-text);
+
+  box-shadow: none;
+
+  .pi {
+    color: var(--nav-active-text);
+  }
+
+  &:hover {
+    background: var(--nav-active-background);
+    color: var(--nav-active-text);
+  }
+}
+
+.sidebar-bottom {
+  display: flex;
+  justify-content: center;
+
+  width: 40px;
+
+  margin-top: auto;
+  padding-top: 1rem;
+
+  border-top: 1px solid var(--sidebar-bottom-border);
+}
+
+.main-content {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 100vh;
+
+  background: var(--main-background);
+}
+
+
+/* ==============================
+   Responsive
+   ============================== */
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 64px;
+  }
+}

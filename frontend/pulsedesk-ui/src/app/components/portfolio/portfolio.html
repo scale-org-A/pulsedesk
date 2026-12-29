@@ -1,0 +1,60 @@
+<p-card header="Portfolio">
+
+  <div class="portfolio-summary">
+
+    <div class="summary-item">
+      <span class="summary-label">Total Portfolio Value</span>
+      <span class="summary-value">
+        {{ totalEquity | currency:'USD':'symbol':'1.2-2':'en-US' }}
+      </span>
+    </div>
+
+    <div class="summary-item">
+      <span class="summary-label">Available Cash</span>
+      <span class="summary-value">
+        {{ portfolio?.cashBalance | currency:'USD':'symbol':'1.2-2':'en-US' }}
+      </span>
+    </div>
+
+    <div class="summary-item">
+      <span class="summary-label">Positions</span>
+      <span class="summary-value">
+        {{ positionsValue | currency:'USD':'symbol':'1.2-2':'en-US' }}
+      </span>
+    </div>
+
+    <div class="summary-item">
+      <span class="summary-label">
+        {{ unrealizedPnL >= 0 ? 'Unrealized profit' : 'Unrealized Loss' }}
+      </span>
+
+      <span class="summary-value" [class.positive]="unrealizedPnL >= 0" [class.negative]="unrealizedPnL < 0">
+        {{ unrealizedPnL | currency:'USD':'symbol':'1.2-2':'en-US' }}
+      </span>
+    </div>
+
+  </div>
+
+  <p-table [value]="portfolio?.positions ?? []">
+
+    <ng-template #header>
+      <tr>
+        <th>Symbol</th>
+        <th>Quantity</th>
+        <th>Average Price</th>
+        <th>Last Price</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-position>
+      <tr>
+        <td>{{ position.symbol }}</td>
+        <td>{{ position.quantity }}</td>
+        <td>{{ position.averagePrice | currency:'USD':'symbol':'1.2-2':'en-US' }}</td>
+        <td>{{ position.lastPrice | currency:'USD':'symbol':'1.2-2':'en-US' }}</td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</p-card>

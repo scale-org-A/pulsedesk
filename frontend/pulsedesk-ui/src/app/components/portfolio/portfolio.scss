@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+p-card {
+  display: block;
+  height: 100%;
+}
+
+:host ::ng-deep .p-card {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep .p-card-body {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.portfolio-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.summary-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.positive {
+  color: #16a34a;
+}
+
+.negative {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .portfolio-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    padding: 1rem 1rem 0;
+  }
+
+  .header-title h1 {
+    font-size: 1.5rem;
+  }
+}
